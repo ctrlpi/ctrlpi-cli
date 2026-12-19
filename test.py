@@ -91,6 +91,8 @@ class TestCtrlPiCli(unittest.TestCase):
         out = self.run_cli("config", "update", "log_days=0")
         data = json.loads(out)
         self.assertEqual(data.get("log_days"), 0)
+        data = json.loads(self.run_cli("config", "update", "script_timeout=30"))
+        self.assertEqual(data.get("script_timeout"), 30)   # sent as a number, not "30"
 
     def test_config_dir_flag(self):
         # `use` (run in setUpClass) saved the default host in the --config folder
